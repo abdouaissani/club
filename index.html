@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WARDENCLYFFE — THE DIGITAL UNIVERSE</title>
+    <meta
+      name="description"
+      content="WARDENCLYFFE CLUB — A Universe of Science, Technology & Innovation. Explore. Learn. Innovate."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <canvas id="lab-canvas" aria-hidden="true"></canvas>
+    <div class="scanline-overlay" aria-hidden="true"></div>
+
+    <!-- Top Navigation HUD -->
+    <header class="lab-hud">
+      <div class="hud-brand" data-room-target="0" role="button" tabindex="0" aria-label="Return to Lab Entrance">
+        <div class="hud-logo-orb">W</div>
+        <div class="hud-brand-text">
+          <span class="hud-brand-name" id="hud-club-name">WARDENCLYFFE</span>
+          <span class="hud-brand-sub" id="hud-club-tagline">THE DIGITAL UNIVERSE</span>
+        </div>
+      </div>
+
+      <nav class="hud-nav" id="hud-nav" aria-label="Laboratory Rooms">
+        <button class="hud-nav-btn active" data-room="0" data-i18n="nav_0">01 Entrance</button>
+        <button class="hud-nav-btn" data-room="1" data-i18n="nav_1">02 About Lab</button>
+        <button class="hud-nav-btn" data-room="2" data-i18n="nav_2">03 Universe</button>
+        <button class="hud-nav-btn" data-room="3" data-i18n="nav_3">04 Members</button>
+        <button class="hud-nav-btn" data-room="4" data-i18n="nav_4">05 Innovation</button>
+        <button class="hud-nav-btn" data-room="5" data-i18n="nav_5">06 Events</button>
+        <button class="hud-nav-btn" data-room="6" data-i18n="nav_6">07 Join</button>
+      </nav>
+
+      <div class="hud-actions">
+        <div class="lang-switcher" id="lang-switcher" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+        </div>
+        <button class="hud-icon-btn" id="sound-toggle-btn" title="Toggle Ambient & UI Sound">
+          <i data-lucide="volume-x" style="width:16px;height:16px"></i>
+          <span class="hud-label" id="sound-label">Sound Off</span>
+        </button>
+        <button class="hud-icon-btn" id="event-mode-btn" title="Fullscreen Audience Presentation Mode">
+          <i data-lucide="maximize-2" style="width:16px;height:16px"></i>
+          <span class="hud-label" data-i18n="event_mode">Event Mode</span>
+        </button>
+        <button class="hud-mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+          <i data-lucide="menu" style="width:18px;height:18px"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Side Room Progress Rail -->
+    <aside class="room-rail" aria-label="Laboratory Chamber Selector">
+      <button class="rail-dot active" data-room="0" data-label="01 — Portal Entrance"></button>
+      <button class="rail-dot" data-room="1" data-label="02 — Core Atrium"></button>
+      <button class="rail-dot" data-room="2" data-label="03 — 7 Domains Matrix"></button>
+      <button class="rail-dot" data-room="3" data-label="04 — Members Chamber"></button>
+      <button class="rail-dot" data-room="4" data-label="05 — Innovation Lab"></button>
+      <button class="rail-dot" data-room="5" data-label="06 — Events Hall"></button>
+      <button class="rail-dot" data-room="6" data-label="07 — Join Uplink"></button>
+    </aside>
+
+    <!-- Lab Telemetry Chip -->
+    <div class="lab-telemetry-chip">
+      <span class="pulse-dot"></span>
+      <span id="telemetry-room-name">CHAMBER 01 // PORTAL GATEWAY</span>
+      <span style="opacity:0.45">|</span>
+      <span id="telemetry-sync-mode">LOCAL SYNC ACTIVE</span>
+    </div>
+
+    <!-- Scrollable Rooms Overlay -->
+    <main class="experience-layers" id="experience-layers">
+      <!-- 01 — THE ENTRANCE -->
+      <section class="lab-section entrance-section" id="room-0" data-room-index="0">
+        <div class="section-inner">
+          <div class="entrance-card">
+            <div class="entrance-pill">
+              <i data-lucide="sparkles" style="width:14px;height:14px"></i>
+              <span data-i18n="hero_badge">WARDENCLYFFE DIGITAL LABORATORY // SECTOR 01</span>
+            </div>
+            <h1 class="entrance-title gradient-text" id="hero-club-name">WARDENCLYFFE</h1>
+            <p class="entrance-tagline" id="hero-tagline">THE DIGITAL UNIVERSE</p>
+            <div class="entrance-slogans">
+              <span><i data-lucide="compass" style="width:16px;height:16px;color:var(--electric-blue)"></i> <strong id="hero-slogan-1">Explore. Learn. Innovate.</strong></span>
+              <span><i data-lucide="cpu" style="width:16px;height:16px;color:var(--neon-purple)"></i> <strong id="hero-slogan-2">Think Beyond. Build Beyond.</strong></span>
+            </div>
+            <div class="entrance-cta-row">
+              <button class="cyber-btn primary enter-btn" id="enter-experience-btn">
+                <i data-lucide="zap" style="width:18px;height:18px"></i>
+                <span data-i18n="enter_btn">ENTER THE EXPERIENCE</span>
+              </button>
+              <button class="cyber-btn ghost" id="quick-event-btn">
+                <i data-lucide="presentation" style="width:17px;height:17px"></i>
+                <span data-i18n="launch_event_btn">LAUNCH EVENT MODE</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — ABOUT WARDENCLYFFE -->
+      <section class="lab-section" id="room-1" data-room-index="1">
+        <div class="section-inner">
+          <div class="section-header reveal-item">
+            <span class="section-kicker" data-i18n="about_kicker">02 — CORE ATRIUM // ABOUT WARDENCLYFFE</span>
+            <h2 class="section-title" id="about-title">A Universe of Science, Technology &amp; Innovation</h2>
+            <p class="section-subtitle" data-i18n="about_subtitle">
+              Inside our futuristic lab atrium, our digital researcher tracks live telemetry across every experiment, workshop, and hardware prototype built by our club members.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="glass-panel about-story-card reveal-item">
+              <p id="about-description"></p>
+              <div class="mvv-grid">
+                <div class="mvv-box">
+                  <h4 data-i18n="mission_title">Our Mission</h4>
+                  <p id="about-mission"></p>
+                </div>
+                <div class="mvv-box">
+                  <h4 data-i18n="vision_title">Our Vision</h4>
+                  <p id="about-vision"></p>
+                </div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.55rem;letter-spacing:0.1em" data-i18n="values_title">
+                  CORE LAB VALUES
+                </div>
+                <div class="values-chips" id="about-values"></div>
+              </div>
+            </div>
+
+            <div class="about-telemetry-col reveal-item">
+              <div class="glass-panel holo-companion-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.5rem">
+                  <span class="badge"><i data-lucide="bot" style="width:13px;height:13px"></i> <span data-i18n="avatar_online">LAB AVATAR ONLINE</span></span>
+                  <span class="mono" style="font-size:0.72rem;color:var(--text-muted)" data-i18n="atrium_unit">3D ATRIUM UNIT</span>
+                </div>
+                <p style="margin:0;font-size:0.88rem;color:var(--text-muted);line-height:1.55" data-i18n="avatar_desc">
+                  Move your cursor across the viewport — our articulated 3D laboratory specialist tracks your spatial position in real time while monitoring active hardware nodes.
+                </p>
+              </div>
+
+              <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                  <div class="stat-value" data-counter="members">0</div>
+                  <div class="stat-label" data-i18n="stat_members">Active Members</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value" data-counter="projects">0</div>
+                  <div class="stat-label" data-i18n="stat_projects">Lab Projects</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value" data-counter="workshops">0</div>
+                  <div class="stat-label" data-i18n="stat_events">Events &amp; Workshops</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-value" data-counter="domains">7</div>
+                  <div class="stat-label" data-i18n="stat_domains">Tech Domains</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — OUR UNIVERSE (7 DOMAINS) -->
+      <section class="lab-section" id="room-2" data-room-index="2">
+        <div class="section-inner">
+          <div class="section-header reveal-item">
+            <span class="section-kicker" data-i18n="universe_kicker">03 — DOMAIN MATRIX // OUR UNIVERSE</span>
+            <h2 class="section-title" data-i18n="universe_title">Seven Pillars of Wardenclyffe</h2>
+            <p class="section-subtitle" data-i18n="universe_subtitle">
+              Select any laboratory sector below to inspect its 3D hologram node, core tools, and hands-on research tracks.
+            </p>
+          </div>
+
+          <div class="universe-layout">
+            <div class="domains-grid reveal-item" id="domains-grid"></div>
+            <aside class="glass-panel domain-detail-panel reveal-item" id="domain-detail-panel"></aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 — THE MEMBERS -->
+      <section class="lab-section" id="room-3" data-room-index="3">
+        <div class="section-inner">
+          <div class="section-header reveal-item">
+            <span class="section-kicker" data-i18n="members_kicker">04 — MEMBERS CHAMBER // THE CREW</span>
+            <h2 class="section-title" data-i18n="members_title">Engineers, Builders &amp; Researchers</h2>
+            <p class="section-subtitle" data-i18n="members_subtitle">
+              Real club members driving our electronics benches, Linux servers, robotics rigs, and AI research sprints. Core members appear as 3D avatars in the lab.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal-item" id="members-filter-bar"></div>
+          <div class="members-grid reveal-item" id="members-grid"></div>
+        </div>
+      </section>
+
+      <!-- 05 — INNOVATION LAB -->
+      <section class="lab-section" id="room-4" data-room-index="4">
+        <div class="section-inner">
+          <div class="section-header reveal-item">
+            <span class="section-kicker" data-i18n="innovation_kicker">05 — INNOVATION LAB // EXPERIMENTS &amp; BUILDS</span>
+            <h2 class="section-title" data-i18n="innovation_title">Prototypes &amp; Technical Experiments</h2>
+            <p class="section-subtitle" data-i18n="innovation_subtitle">
+              Open any prototype dossier to inspect technical schematics, stack specifications, lead builders, and live media.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal-item" id="projects-filter-bar"></div>
+          <div class="projects-grid reveal-item" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 06 — EVENTS & ACTIVITIES -->
+      <section class="lab-section" id="room-5" data-room-index="5">
+        <div class="section-inner">
+          <div class="section-header reveal-item">
+            <span class="section-kicker" data-i18n="events_kicker">06 — EVENTS HALL // WORKSHOPS &amp; COMPETITIONS</span>
+            <h2 class="section-title" data-i18n="events_title">Workshops, Hackathons &amp; Lab Moments</h2>
+            <p class="section-subtitle" data-i18n="events_subtitle">
+              From hands-on Arduino bootcamps and Linux install fests to robotics competitions and live demo days.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal-item" id="events-filter-bar"></div>
+          <div class="events-grid reveal-item" id="events-grid"></div>
+        </div>
+      </section>
+
+      <!-- 07 — JOIN THE UNIVERSE -->
+      <section class="lab-section" id="room-6" data-room-index="6">
+        <div class="section-inner">
+          <div class="section-header reveal-item">
+            <span class="section-kicker" data-i18n="join_kicker">07 — COMMAND UPLINK // JOIN THE UNIVERSE</span>
+            <h2 class="section-title" data-i18n="join_title">Step Inside the Laboratory</h2>
+            <p class="section-subtitle" data-i18n="join_subtitle">
+              Submit your application directly to the Wardenclyffe leadership team or connect with our lab coordinators.
+            </p>
+          </div>
+
+          <div class="join-layout">
+            <div class="glass-panel join-info-card reveal-item">
+              <span class="badge purple"><i data-lucide="radio" style="width:13px;height:13px"></i> <span data-i18n="uplink_open">UPLINK CHANNEL OPEN</span></span>
+              <h3 style="margin:0;font-family:var(--font-display);font-size:1.4rem" data-i18n="join_card_title">Build Real Hardware &amp; Software With Us</h3>
+              <p style="margin:0;color:var(--text-muted);line-height:1.65" data-i18n="join_card_desc">
+                Whether you are soldering your first microcontroller circuit, training neural networks, automating Linux nodes, or designing autonomous rovers — there is a workbench waiting for you.
+              </p>
+              <div style="display:flex;flex-direction:column;gap:0.75rem;padding-top:0.5rem;border-top:1px solid var(--border-subtle)">
+                <div class="mono" style="font-size:0.84rem">
+                  <span style="color:var(--electric-blue)" data-i18n="email_label">EMAIL:</span>
+                  <span id="contact-email">wardenclyffetowerclub@gmail.com</span>
+                </div>
+                <div class="mono" style="font-size:0.84rem">
+                  <span style="color:var(--electric-blue)" data-i18n="location_label">LAB LOCATION:</span>
+                  <span id="contact-location">WARDENCLYFFE Club Headquarters</span>
+                </div>
+              </div>
+            </div>
+
+            <form class="glass-panel join-form-card reveal-item" id="join-form">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="join-name" data-i18n="form_name">Full Name *</label>
+                  <input class="cyber-input" id="join-name" name="full_name" required />
+                </div>
+                <div class="form-field">
+                  <label for="join-email" data-i18n="form_email">Email Address *</label>
+                  <input class="cyber-input" id="join-email" name="email" type="email" required />
+                </div>
+                <div class="form-field">
+                  <label for="join-level" data-i18n="form_level">Academic Level / Major</label>
+                  <input class="cyber-input" id="join-level" name="academic_level" />
+                </div>
+                <div class="form-field">
+                  <label for="join-domain" data-i18n="form_domain">Primary Domain Interest *</label>
+                  <select class="cyber-select" id="join-domain" name="preferred_domain" required>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Arduino">Arduino</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Linux">Linux</option>
+                    <option value="AI">AI</option>
+                    <option value="Robotics">Robotics</option>
+                    <option value="Innovation">Innovation</option>
+                  </select>
+                </div>
+                <div class="form-field full">
+                  <label for="join-skills" data-i18n="form_skills">Skills or Tools You Know (optional)</label>
+                  <input class="cyber-input" id="join-skills" name="skills" />
+                </div>
+                <div class="form-field full">
+                  <label for="join-motivation" data-i18n="form_motivation">Why do you want to join Wardenclyffe? *</label>
+                  <textarea class="cyber-textarea" id="join-motivation" name="motivation" rows="4" required></textarea>
+                </div>
+              </div>
+              <div style="margin-top:1.15rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+                <button type="submit" class="cyber-btn primary">
+                  <i data-lucide="send" style="width:16px;height:16px"></i>
+                  <span data-i18n="form_submit">Transmit Join Request</span>
+                </button>
+                <span class="mono" style="font-size:0.74rem;color:var(--text-dim)" data-i18n="form_synced">Synced to Wardenclyffe Admin Console</span>
+              </div>
+              <div class="form-status-msg" id="join-status-msg"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Project Details Modal -->
+    <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
+      <div class="glass-panel modal-dialog">
+        <button class="modal-close" id="project-modal-close" aria-label="Close project details">
+          <i data-lucide="x" style="width:18px;height:18px"></i>
+        </button>
+        <div id="project-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Fullscreen Event Mode Overlay -->
+    <div class="event-mode-overlay" id="event-mode-overlay" role="dialog" aria-modal="true" aria-label="Event Presentation Mode">
+      <div class="event-mode-top">
+        <div style="display:flex;align-items:center;gap:0.85rem">
+          <div class="hud-logo-orb">W</div>
+          <div>
+            <div class="mono" style="font-size:0.75rem;color:var(--electric-blue);letter-spacing:0.15em" data-i18n="event_live_display">
+              WARDENCLYFFE // LIVE AUDIENCE DISPLAY
+            </div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:1.15rem" data-i18n="event_mode_title">
+              EVENT PRESENTATION MODE
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap">
+          <button class="cyber-btn ghost" id="event-autoplay-btn" data-i18n="pause_cycle">Pause Auto-Cycle</button>
+          <button class="cyber-btn ghost" id="event-native-fs-btn">
+            <i data-lucide="maximize" style="width:16px;height:16px"></i>
+            <span data-i18n="fullscreen_btn">Fullscreen</span>
+          </button>
+          <button class="cyber-btn danger" id="event-exit-btn">
+            <i data-lucide="minimize-2" style="width:16px;height:16px"></i>
+            <span data-i18n="exit_event_btn">Exit Event Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="event-mode-stage" id="event-mode-stage"></div>
+
+      <div class="event-mode-bottom">
+        <div class="mono" style="font-size:0.82rem;color:var(--text-muted)" id="event-slide-counter">SLIDE 01 / 01</div>
+        <div style="display:flex;gap:0.75rem">
+          <button class="cyber-btn ghost" id="event-prev-btn" data-i18n="prev_slide">Previous</button>
+          <button class="cyber-btn primary" id="event-next-btn" data-i18n="next_slide">Next Slide</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

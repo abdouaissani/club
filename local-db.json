@@ -1,0 +1,32 @@
+{
+  "siteContent": {
+    "id": "main",
+    "club_name": "WARDENCLYFFE",
+    "tagline": "THE DIGITAL UNIVERSE",
+    "slogan_primary": "Explore. Learn. Innovate.",
+    "slogan_secondary": "Think Beyond. Build Beyond.",
+    "about_title": "A Universe of Science, Technology & Innovation",
+    "about_description": "WARDENCLYFFE CLUB is a scientific and technology club uniting students passionate about electronics, Arduino, programming, Linux, artificial intelligence, robotics, and innovation.",
+    "mission": "Empower students to explore science and engineering through practical workshops, peer collaboration, and hands-on technical projects.",
+    "vision": "Cultivate a leading innovation community where curiosity turns into real hardware, software, and scientific impact.",
+    "values": [
+      "Explore",
+      "Learn",
+      "Innovate",
+      "Scientific Curiosity",
+      "Collaborative Engineering"
+    ],
+    "stats": {
+      "members": 0,
+      "projects": 0,
+      "workshops": 0,
+      "domains": 7
+    },
+    "contact_email": "wardenclyffetowerclub@gmail.com",
+    "location": "WARDENCLYFFE Club Headquarters"
+  },
+  "members": [],
+  "projects": [],
+  "events": [],
+  "joinRequests": []
+}
